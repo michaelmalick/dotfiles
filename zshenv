@@ -7,6 +7,7 @@
 
 export EDITOR=vim
 export VISUAL=vim
+export SHELL_SESSIONS_DISABLE=1
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
@@ -14,8 +15,9 @@ export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_STATE_HOME="$HOME/.local/state"
 
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
-export SHELL_SESSIONS_DISABLE=1
 export R_PROFILE_USER="$XDG_CONFIG_HOME/R/Rprofile"
+export IPYTHONDIR="$XDG_CONFIG_HOME/ipython"
+export COPILOT_HOME="$XDG_CONFIG_HOME/copilot"
 export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
 
 FZF_DEFAULT_OPTS=' --reverse --exact '
@@ -35,6 +37,5 @@ FZF_DEFAULT_OPTS+='hl:1,hl+:1,'
 FZF_DEFAULT_OPTS+='fg+:6,bg+:-1',
 FZF_DEFAULT_OPTS+='gutter:-1,scrollbar:12'
 export FZF_DEFAULT_OPTS
-
 export FZF_DEFAULT_COMMAND='rg --files --hidden --no-require-git --glob "!.git/*"'
 
