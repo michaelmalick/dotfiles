@@ -34,10 +34,13 @@ export PATH="$HOME/.local/bin:$PATH"
 # TinyTex
 export PATH="$HOME/Library/TinyTex/bin/universal-darwin/:$PATH"
 
+# Create python history dir
+[[ -d ${PYTHON_HISTORY:h} ]] || mkdir -p ${PYTHON_HISTORY:h}
+
 # Rust env -- arf, etc.
-if [ -f "$HOME/.cargo/env" ]; then
-    source "$HOME/.cargo/env"
-fi
+# if [ -f "$HOME/.cargo/env" ]; then
+#     source "$HOME/.cargo/env"
+# fi
 
 ## Aliases
 alias gl='git log --decorate --graph --date=short --oneline --all'
