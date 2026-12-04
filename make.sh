@@ -9,13 +9,14 @@ STAMP="$(date +%Y%m%d_%H%M%S)"
 # source file in $DIR | destination
 FILES=(
     "zshenv|$HOME/.zshenv"
+    "vimrc|$HOME/.vim/vimrc"
+    "plug.vim|$HOME/.vim/autoload/plug.vim"
     "zshrc|$XDG_CONFIG_HOME/zsh/.zshrc"
     "gitconfig|$XDG_CONFIG_HOME/git/config"
     "gitignore|$XDG_CONFIG_HOME/git/ignore"
     "Rprofile|$XDG_CONFIG_HOME/R/Rprofile"
     "tmux.conf|$XDG_CONFIG_HOME/tmux/tmux.conf"
     "air.toml|$XDG_CONFIG_HOME/air/air.toml"
-    "vimrc|$XDG_CONFIG_HOME/vim/vimrc"
     "ghosttyconfig|$XDG_CONFIG_HOME/ghostty/config"
 )
 
