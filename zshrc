@@ -1,7 +1,4 @@
-## Zsh User Config
-
-## Keep PATH unique
-typeset -U path PATH
+## Interactive shell config
 
 ## Allow comments in prompt
 setopt INTERACTIVE_COMMENTS
@@ -20,27 +17,8 @@ setopt SHARE_HISTORY
 ## Colors in ls
 export CLICOLOR=1
 
-# Homebrew path
-if [ -f /opt/homebrew/bin/brew ]; then
-    eval "$(/opt/homebrew/bin/brew shellenv zsh)"
-fi
-if [ -f $HOME/local/bin/brew ]; then
-    eval "$($HOME/local/bin/brew shellenv zsh)"
-fi
-
-# Local bin -- pipx, etc.
-export PATH="$HOME/.local/bin:$PATH"
-
-# TinyTex
-export PATH="$HOME/Library/TinyTex/bin/universal-darwin/:$PATH"
-
 # Create python history dir
 [[ -d ${PYTHON_HISTORY:h} ]] || mkdir -p ${PYTHON_HISTORY:h}
-
-# Rust env -- arf, etc.
-# if [ -f "$HOME/.cargo/env" ]; then
-#     source "$HOME/.cargo/env"
-# fi
 
 ## Aliases
 alias gl='git log --decorate --graph --date=short --oneline --all'

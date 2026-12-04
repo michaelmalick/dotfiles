@@ -12,6 +12,7 @@ FILES=(
     "vimrc|$HOME/.vim/vimrc"
     "plug.vim|$HOME/.vim/autoload/plug.vim"
     "zshrc|$XDG_CONFIG_HOME/zsh/.zshrc"
+    "zprofile|$XDG_CONFIG_HOME/zsh/.zprofile"
     "gitconfig|$XDG_CONFIG_HOME/git/config"
     "gitignore|$XDG_CONFIG_HOME/git/ignore"
     "Rprofile|$XDG_CONFIG_HOME/R/Rprofile"

@@ -1,5 +1,13 @@
 ## Zsh Environment Setup
 ##
+## Zsh config files + load order
+##  1. .zshenv   -> every zsh reads it, including scripts
+##     - Limit to exports
+##  2. .zprofile -> only login shells read it, once per session
+##     - path variables (macOS sets path in /etc/zprofile first)
+##  3. .zshrc    -> only interactive shells read it
+##     - prompts, aliases, etc.
+##
 ## XDG_CONFIG_HOME  User specified config files
 ## XDG_CACHE_HOME   Temporary data
 ## XDG_DATA_HOME    Program created data files
