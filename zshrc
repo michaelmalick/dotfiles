@@ -43,6 +43,10 @@ fi
 alias gl='git log --decorate --graph --date=short --oneline --all'
 alias gv='nvim +GV +"autocmd BufWipeout <buffer> qall"'
 
+## FZF
+if command -v fzf &> /dev/null; then
+  source <(fzf --zsh)  # keybindings + completion
+fi
 
 ## Completion ----------------------------------------------
 [[ -d "$XDG_CACHE_HOME/zsh" ]] || mkdir -p "$XDG_CACHE_HOME/zsh"
@@ -61,28 +65,6 @@ zstyle ':completion:*' menu select
 # Nice formatting for completion lists
 zstyle ':completion:*:messages' format '%F{green}%d%f'
 zstyle ':completion:*:warnings' format '%F{red}No matches%f'
-
-
-## FZF -----------------------------------------------------
-if command -v fzf &> /dev/null; then
-  source <(fzf --zsh)  # keybindings + completion
-fi
-
-FZF_DEFAULT_OPTS=' --reverse --exact '
-FZF_DEFAULT_OPTS+='--height 80% '
-FZF_DEFAULT_OPTS+="--preview 'cat {}' "
-FZF_DEFAULT_OPTS+='--preview-window hidden '
-FZF_DEFAULT_OPTS+='--bind=f2:toggle-preview '
-FZF_DEFAULT_OPTS+='--bind=ctrl-a:select-all '
-FZF_DEFAULT_OPTS+='--bind=ctrl-u:deselect-all '
-FZF_DEFAULT_OPTS+='--pointer "→" '
-FZF_DEFAULT_OPTS+='--marker "✔" '
-FZF_DEFAULT_OPTS+='--color '
-FZF_DEFAULT_OPTS+='fg:-1,bg:-1,'
-FZF_DEFAULT_OPTS+='hl:1,hl+:1,'
-FZF_DEFAULT_OPTS+='fg+:6,bg+:-1'
-export FZF_DEFAULT_OPTS
-
 
 ## Prompt --------------------------------------------------
 ## Git info via vcs_info:

@@ -16,3 +16,25 @@ export XDG_STATE_HOME="$HOME/.local/state"
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
 export SHELL_SESSIONS_DISABLE=1
 export R_PROFILE_USER="$XDG_CONFIG_HOME/R/Rprofile"
+export PYTHON_HISTORY="$XDG_STATE_HOME/python/history"
+
+FZF_DEFAULT_OPTS=' --reverse --exact '
+FZF_DEFAULT_OPTS+='--height 80% '
+FZF_DEFAULT_OPTS+="--preview 'cat {}' "
+FZF_DEFAULT_OPTS+='--preview-window hidden '
+FZF_DEFAULT_OPTS+='--bind=f2:toggle-preview '
+FZF_DEFAULT_OPTS+='--bind=ctrl-a:select-all '
+FZF_DEFAULT_OPTS+='--bind=ctrl-u:deselect-all '
+FZF_DEFAULT_OPTS+='--info=inline-right '
+FZF_DEFAULT_OPTS+='--gutter " " '
+FZF_DEFAULT_OPTS+='--pointer "→" '
+FZF_DEFAULT_OPTS+='--marker "✔" '
+FZF_DEFAULT_OPTS+='--color '
+FZF_DEFAULT_OPTS+='fg:-1,bg:-1,'
+FZF_DEFAULT_OPTS+='hl:1,hl+:1,'
+FZF_DEFAULT_OPTS+='fg+:6,bg+:-1',
+FZF_DEFAULT_OPTS+='gutter:-1,scrollbar:12'
+export FZF_DEFAULT_OPTS
+
+export FZF_DEFAULT_COMMAND='rg --files --hidden --no-require-git --glob "!.git/*"'
+
