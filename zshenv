@@ -5,8 +5,8 @@
 ## XDG_DATA_HOME    Program created data files
 ## XDG_STATE_HOME   Program state -- logs, history, etc.
 
-export EDITOR=nvim
-export VISUAL=nvim
+export EDITOR=vim
+export VISUAL=vim
 
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
