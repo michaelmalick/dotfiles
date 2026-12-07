@@ -324,13 +324,15 @@ function! s:lcd(bang, path) abort
         if l:new_lcd == ''
             let l:new_lcd = expand('%:p:h')
         endif
+    elseif !empty(a:path)
+        let l:new_lcd = fnamemodify(a:path, ':p:h')
     else
         let l:new_lcd = expand('%:p:h')
     endif
     exe 'lcd' l:new_lcd
     echo 'Changed directory to: ' . l:new_lcd
 endfunction
-command! -bang CD call <SID>lcd(<bang>0)
+command! -bang -nargs=? -complete=file CD call <SID>lcd(<bang>0, <q-args>)
 
 
 "" git root finder
