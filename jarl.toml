@@ -1,0 +1,5 @@
+[lint]
+extend-select = ["assignment", "quotes", "fixed_regex", "nzchar", "TESTTHAT"]
+
+[lint.assignment]
+operator = "<-"
