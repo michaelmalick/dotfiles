@@ -157,7 +157,7 @@ call plug#begin(s:state . '/plugged')
     Plug 'justinmk/vim-sneak'
     Plug 'chrisbra/Colorizer'
     Plug 'airblade/vim-gitgutter'
-    Plug 'habamax/vim-minisnip'
+    Plug 'msanders/snipmate.vim'
     Plug '~/Documents/compute/vim/vim-solar'
     Plug '~/Documents/compute/vim/vim-rebel'
 call plug#end()
@@ -176,9 +176,9 @@ command! Gtdiff tabedit %|Gdiff
 
 nnoremap <silent> <leader>gl :GV --all<CR>
 
-let g:minisnip_default_maps = 1
-let g:minisnip_dir = '~/Documents/compute/vim/vim-snips/snips'
-nnoremap <silent> <leader>9 :exe 'edit' g:minisnip_dir<CR>
+let g:snippets_dir = '~/Documents/compute/vim/vim-snips/snips'
+command! SnippetEdit :exe 'edit' g:snippets_dir
+command! SnippetReload :call ReloadAllSnippets()
 
 set rtp+=/opt/homebrew/opt/fzf
 set rtp+=~/local/opt/fzf
