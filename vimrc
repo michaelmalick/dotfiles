@@ -305,14 +305,17 @@ augroup mjm_ft
     au BufNewFile,BufRead *.rmd set ft=rmd.markdown
     au FileType rmd.markdown setlocal spell spelllang=en_us
     au BufNewFile,BufRead *.stan set ft=cpp
+
     au FileType r set commentstring=#\ %s
+    au FileType r nnoremap <silent> <buffer> <leader>mf :!air format %<CR>
+    au FileType r nnoremap <silent> <buffer> <leader>mF :!air format .<CR>
 augroup END
 
 
 "" commands + functions ------------------------------------
 
 "" :CD
-function! s:lcd(bang) abort
+function! s:lcd(bang, path) abort
     "" :CD! will try to find the git root dir and set the working directory
     "" there, if it can't find a .git dir in the parent dirs then the dir of the
     "" current file is used
