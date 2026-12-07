@@ -158,6 +158,7 @@ call plug#begin(s:state . '/plugged')
     Plug 'chrisbra/Colorizer'
     Plug 'airblade/vim-gitgutter'
     Plug 'msanders/snipmate.vim'
+    Plug 'markonm/traces.vim'
     Plug '~/Documents/compute/vim/vim-solar'
     Plug '~/Documents/compute/vim/vim-rebel'
 call plug#end()
