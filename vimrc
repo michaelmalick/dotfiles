@@ -161,6 +161,7 @@ call plug#begin(s:state . '/plugged')
     Plug 'msanders/snipmate.vim'
     Plug 'markonm/traces.vim'
     Plug 'aymericbeaumet/vim-symlink'
+    Plug 'yegappan/lsp'
     Plug '~/Documents/compute/vim/vim-solar'
     Plug '~/Documents/compute/vim/vim-rebel'
 call plug#end()
@@ -285,8 +286,37 @@ command! Grepw  execute 'silent grep! ' . expand("<cword>") | copen
 nnoremap <silent> <leader>* :Grepw<CR>
 
 
+"" linters -------------------------------------------------
+function! s:check(bang, cmd, efm, ...) abort
+    let l:scope = a:0 > 0 ? a:1 : expand('%')
+    let l:fix = a:bang ? '--fix ' : ''
+    let l:fullcmd = a:cmd . ' check ' . l:fix . shellescape(l:scope) . ' --output-format concise'
+
+    call setqflist([], ' ', {
+        \ 'title': l:fullcmd,
+        \ 'lines': systemlist('NO_COLOR=1 ' . l:fullcmd),
+        \ 'efm': a:efm,
+        \ })
+
+    if a:bang
+        checktime
+    endif
+
+    if !empty(filter(getqflist(), 'v:val.valid'))
+        copen
+        silent! cfirst
+    else
+        cclose
+        redraw | echom a:cmd . ': No issues found'
+    endif
+endfunction
+command! -bang -nargs=? -complete=file Jarl call s:check(<bang>0, 'jarl', '%f\ [%l:%c]\ %m', <f-args>)
+command! -bang -nargs=? -complete=file Ruff call s:check(<bang>0, 'ruff', '%f:%l:%c:\ %m',   <f-args>)
+command! -bang -nargs=? -complete=file Ty   call s:check(<bang>0, 'ty',   '%f:%l:%c:\ %m',   <f-args>)
+
+
 "" filetypes -----------------------------------------------
-let g:markdown_fenced_languages = ['r', 'bash=sh', 'vim', 'lua']
+let g:markdown_fenced_languages = ['r', 'sh', 'vim', 'lua']
 let g:r_indent_align_args = 0
 
 augroup mjm_ft
@@ -307,11 +337,108 @@ augroup mjm_ft
     au FileType rmd setlocal spell spelllang=en_us
     au BufNewFile,BufRead *.rmd set ft=rmd.markdown
     au FileType rmd.markdown setlocal spell spelllang=en_us
-    au BufNewFile,BufRead *.stan set ft=cpp
+    au BufNewFile,BufRead *.qmd setfiletype quarto
+    au BufNewFile,BufRead *.stan setfiletype cpp
 
-    au FileType r set commentstring=#\ %s
     au FileType r nnoremap <silent> <buffer> <leader>mf :!air format %<CR>
     au FileType r nnoremap <silent> <buffer> <leader>mF :!air format .<CR>
+    au FileType r nnoremap <silent> <buffer> <leader>mc :Jarl %<CR>
+    au FileType r nnoremap <silent> <buffer> <leader>mC :Jarl .<CR>
+
+    au FileType python nnoremap <silent> <buffer> <leader>mf :!ruff format %<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mF :!ruff format .<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mc :Ruff %<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mC :Ruff .<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mt :Ty %<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mT :Ty .<CR>
+augroup END
+
+
+"" lsp -----------------------------------------------------
+let s:lspOpts = #{
+    \ autoComplete: v:false,
+    \ omniComplete: v:true,
+    \ autoHighlightDiags: v:true,
+    \ highlightDiagInline: v:false,
+    \ showDiagWithSign: v:true,
+    \ diagSignErrorText: '✘',
+    \ diagSignWarningText: '▲',
+    \ diagSignInfoText: 'ℹ',
+    \ diagSignHintText: '⚑',
+    \ showDiagWithVirtualText: v:true,
+    \ diagVirtualTextAlign: 'below',
+    \ semanticHighlight: v:true,
+    \ showInlayHints: v:true,
+    \ ignoreMissingServer: v:true,
+    \ }
+
+let s:lspServers = [
+    \ #{
+    \   name: 'r_language_server',
+    \   filetype: ['r', 'rmd', 'quarto'],
+    \   path: 'R',
+    \   args: ['--no-echo', '-e', 'languageserver::run()'],
+    \   rootSearch: ['.git/', 'DESCRIPTION', '.Rproj'],
+    \   features: #{
+    \     diagnostics: v:false,
+    \     semanticTokens: v:false,
+    \     documentFormatting: v:false,
+    \   },
+    \ },
+    \ #{
+    \   name: 'jarl',
+    \   filetype: ['r', 'rmd'],
+    \   path: 'jarl',
+    \   args: ['server'],
+    \   forceOffsetEncoding: 'utf-16',
+    \   rootSearch: ['.git/', 'jarl.toml', 'DESCRIPTION', '.Rproj'],
+    \   features: #{
+    \     diagnostics: v:false,
+    \     hover: v:false,
+    \   },
+    \ },
+    \ #{
+    \   name: 'ty',
+    \   filetype: ['python'],
+    \   path: 'ty',
+    \   args: ['server'],
+    \   rootSearch: ['pyproject.toml', 'requirements.txt', '.git/'],
+    \   features: #{
+    \     diagnostics: v:false,
+    \   },
+    \ },
+    \ #{
+    \   name: 'ruff',
+    \   filetype: ['python'],
+    \   path: 'ruff',
+    \   args: ['server'],
+    \   rootSearch: ['pyproject.toml', 'requirements.txt', '.git/'],
+    \   features: #{
+    \     diagnostics: v:false,
+    \     hover: v:false,
+    \     documentFormatting: v:false,
+    \   },
+    \ },
+    \ ]
+
+function! s:OnLspAttached() abort
+    nnoremap <buffer> <silent> [d <Cmd>LspDiag prevWrap<CR>
+    nnoremap <buffer> <silent> ]d <Cmd>LspDiag nextWrap<CR>
+    nnoremap <buffer> <silent> K <Cmd>LspHover<CR>
+    nnoremap <buffer> <silent> <C-]> <Cmd>LspGotoDefinition<CR>
+    nnoremap <buffer> <silent> <Leader>ld <Cmd>LspGotoDeclaration<CR>
+    nnoremap <buffer> <silent> <Leader>li <Cmd>LspGotoImpl<CR>
+    nnoremap <buffer> <silent> <Leader>lr <Cmd>LspRename<CR>
+    nnoremap <buffer> <silent> <Leader>lc <Cmd>LspCodeAction<CR>
+    nnoremap <buffer> <silent> <Leader>lh <Cmd>LspShowSignature<CR>
+    nnoremap <buffer> <silent> <Leader>ll <Cmd>LspDiag current<CR>
+endfunction
+
+augroup mjm_lsp
+    autocmd!
+    au User LspSetup call LspOptionsSet(s:lspOpts)
+    au User LspSetup call LspAddServer(s:lspServers)
+    au User LspAttached call s:OnLspAttached()
 augroup END
 
 
