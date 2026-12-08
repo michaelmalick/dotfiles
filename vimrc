@@ -51,6 +51,7 @@ set sessionoptions+=unix,slash sessionoptions-=options
 set shortmess+=CF shortmess-=S
 set shiftwidth=4
 set sidescroll=1
+set signcolumn=yes
 set smarttab
 set softtabstop=4
 set spellcapcheck=''
