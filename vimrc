@@ -368,7 +368,7 @@ let s:lspOpts = #{
     \ showDiagWithVirtualText: v:true,
     \ diagVirtualTextAlign: 'below',
     \ semanticHighlight: v:true,
-    \ showInlayHints: v:true,
+    \ showInlayHints: v:false,
     \ ignoreMissingServer: v:true,
     \ }
 
