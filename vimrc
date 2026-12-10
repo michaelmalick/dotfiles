@@ -355,90 +355,103 @@ augroup END
 
 
 "" lsp -----------------------------------------------------
-let s:lspOpts = #{
-    \ autoComplete: v:false,
-    \ omniComplete: v:true,
-    \ autoHighlightDiags: v:true,
-    \ highlightDiagInline: v:false,
-    \ showDiagWithSign: v:true,
-    \ diagSignErrorText: '✘',
-    \ diagSignWarningText: '▲',
-    \ diagSignInfoText: 'ℹ',
-    \ diagSignHintText: '⚑',
-    \ showDiagWithVirtualText: v:true,
-    \ diagVirtualTextAlign: 'below',
-    \ semanticHighlight: v:true,
-    \ showInlayHints: v:false,
-    \ ignoreMissingServer: v:true,
+let s:lsp_opts = {
+    \ 'autoHighlightDiags': v:true,
+    \ 'showDiagWithSign': v:true,
+    \ 'showInlayHints': v:true,
+    \ 'showSignature': v:false,
+    \ 'showDiagWithVirtualText': v:true,
+    \ 'highlightDiagInline': v:true,
+    \ 'autoComplete': v:false,
+    \ 'omniComplete': v:true,
+    \ 'diagSignErrorText': '✘',
+    \ 'diagSignWarningText': '▲',
+    \ 'diagSignInfoText': 'ℹ',
+    \ 'diagSignHintText': '⚑',
+    \ 'diagVirtualTextAlign': 'below',
+    \ 'incrementalSync': v:true,
+    \ 'semanticHighlight': v:false,
+    \ 'ignoreMissingServer': v:true,
     \ }
 
-let s:lspServers = [
-    \ #{
-    \   name: 'r_language_server',
-    \   filetype: ['r', 'rmd', 'quarto'],
-    \   path: 'R',
-    \   args: ['--no-echo', '-e', 'languageserver::run()'],
-    \   rootSearch: ['.git/', 'DESCRIPTION', '.Rproj'],
-    \   features: #{
-    \     diagnostics: v:false,
-    \     semanticTokens: v:false,
-    \     documentFormatting: v:false,
-    \   },
+"" This R setup uses r_language_server with backend set
+"" to jarl in .Rprofile so incremental updating occurs.
+"" The jarl LSP (s:lsp_jarl) is then used for code actions.
+let s:lsp_r = {
+    \ 'name': 'r_language_server',
+    \ 'filetype': ['r', 'rmd', 'quarto'],
+    \ 'path': 'R',
+    \ 'args': ['--no-echo', '-e', 'languageserver::run()'],
+    \ 'rootSearch': ['.git/', 'jarl.toml', 'DESCRIPTION', '.Rproj'],
+    \ 'features': {
+    \     'diagnostics': v:true,
+    \     'codeAction': v:true,
+    \     'semanticTokens': v:false,
+    \     'documentFormatting': v:false,
     \ },
-    \ #{
-    \   name: 'jarl',
-    \   filetype: ['r', 'rmd'],
-    \   path: 'jarl',
-    \   args: ['server'],
-    \   forceOffsetEncoding: 'utf-16',
-    \   rootSearch: ['.git/', 'jarl.toml', 'DESCRIPTION', '.Rproj'],
-    \   features: #{
-    \     diagnostics: v:false,
-    \     hover: v:false,
-    \   },
-    \ },
-    \ #{
-    \   name: 'ty',
-    \   filetype: ['python'],
-    \   path: 'ty',
-    \   args: ['server'],
-    \   rootSearch: ['pyproject.toml', 'requirements.txt', '.git/'],
-    \   features: #{
-    \     diagnostics: v:false,
-    \   },
-    \ },
-    \ #{
-    \   name: 'ruff',
-    \   filetype: ['python'],
-    \   path: 'ruff',
-    \   args: ['server'],
-    \   rootSearch: ['pyproject.toml', 'requirements.txt', '.git/'],
-    \   features: #{
-    \     diagnostics: v:false,
-    \     hover: v:false,
-    \     documentFormatting: v:false,
-    \   },
-    \ },
-    \ ]
+    \ }
 
-function! s:OnLspAttached() abort
-    nnoremap <buffer> <silent> [d <Cmd>LspDiag prevWrap<CR>
-    nnoremap <buffer> <silent> ]d <Cmd>LspDiag nextWrap<CR>
-    nnoremap <buffer> <silent> K <Cmd>LspHover<CR>
-    nnoremap <buffer> <silent> <C-]> <Cmd>LspGotoDefinition<CR>
-    nnoremap <buffer> <silent> <Leader>ld <Cmd>LspGotoDeclaration<CR>
-    nnoremap <buffer> <silent> <Leader>li <Cmd>LspGotoImpl<CR>
-    nnoremap <buffer> <silent> <Leader>lr <Cmd>LspRename<CR>
-    nnoremap <buffer> <silent> <Leader>lc <Cmd>LspCodeAction<CR>
-    nnoremap <buffer> <silent> <Leader>lh <Cmd>LspShowSignature<CR>
-    nnoremap <buffer> <silent> <Leader>ll <Cmd>LspDiag current<CR>
+let s:lsp_jarl = {
+    \ 'name': 'jarl',
+    \ 'filetype': ['r', 'rmd'],
+    \ 'path': 'jarl',
+    \ 'args': ['server'],
+    \ 'rootSearch': ['.git/', 'jarl.toml', 'DESCRIPTION', '.Rproj'],
+    \ 'features': {
+    \     'diagnostics': v:false,
+    \     'codeAction': v:true,
+    \     'hover': v:false,
+    \ },
+    \ }
+
+let s:lsp_ruff = {
+    \ 'name': 'ruff',
+    \ 'filetype': ['python'],
+    \ 'path': 'ruff',
+    \ 'args': ['server'],
+    \ 'rootSearch': ['.git/', 'pyproject.toml', 'requirements.txt'],
+    \ 'features': {
+    \     'diagnostics': v:true,
+    \     'hover': v:false,
+    \     'documentFormatting': v:false,
+    \ },
+    \ }
+
+let s:lsp_ty = {
+    \ 'name': 'ty',
+    \ 'filetype': ['python'],
+    \ 'path': 'ty',
+    \ 'args': ['server'],
+    \ 'rootSearch': ['.git/', 'pyproject.toml', 'requirements.txt'],
+    \ 'features': {
+    \     'diagnostics': v:true,
+    \ },
+    \ }
+
+let s:lsp_servers = [s:lsp_r, s:lsp_jarl, s:lsp_ruff, s:lsp_ty]
+command! DiagToggle LspInlayHints toggle | LspDiag highlight toggle | LspHighlightClear
+command! DiagOff LspInlayHints disable | LspDiag highlight disable | LspHighlightClear
+command! DiagOn LspInlayHints enable | LspDiag highlight enable
+
+function! s:on_lsp_attach() abort
+    nnoremap <silent> <buffer> [d <cmd>LspDiag prevWrap<CR>
+    nnoremap <silent> <buffer> ]d <cmd>LspDiag nextWrap<CR>
+    nnoremap <silent> <buffer> K <cmd>LspHover<CR>
+    nnoremap <silent> <buffer> <leader>ld <cmd>LspGotoDefinition<CR>
+    nnoremap <silent> <buffer> <leader>li <cmd>LspGotoImpl<CR>
+    nnoremap <silent> <buffer> <leader>lr <cmd>LspRename<CR>
+    nnoremap <silent> <buffer> <leader>lc <cmd>LspCodeAction<CR>
+    xnoremap <silent> <buffer> <leader>lc <cmd>LspCodeAction<CR>
+    nnoremap <silent> <buffer> <leader>ll <cmd>LspDiag current<CR>
+    nnoremap <silent> <buffer> <leader>ls <cmd>LspDiag show<CR>
+    inoremap <silent> <buffer> <C-s> <cmd>LspShowSignature<CR>
 endfunction
 
 augroup mjm_lsp
     autocmd!
-    au User LspSetup call LspOptionsSet(s:lspOpts)
-    au User LspSetup call LspAddServer(s:lspServers)
-    au User LspAttached call s:OnLspAttached()
+    au User LspSetup call LspOptionsSet(s:lsp_opts)
+    au User LspSetup call LspAddServer(s:lsp_servers)
+    au User LspAttached call s:on_lsp_attach()
 augroup END
 
 
