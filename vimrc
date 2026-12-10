@@ -287,32 +287,62 @@ nnoremap <silent> <leader>* :Grepw<CR>
 
 
 "" linters -------------------------------------------------
-function! s:check(bang, cmd, efm, ...) abort
-    let l:scope = a:0 > 0 ? a:1 : expand('%')
-    let l:fix = a:bang ? '--fix ' : ''
-    let l:fullcmd = a:cmd . ' check ' . l:fix . shellescape(l:scope) . ' --output-format concise'
+function! s:check(cmd, flags, efm, ...) abort
+    if !executable(a:cmd)
+        echohl ErrorMsg | echo a:cmd . ' not found' | echohl None
+        return
+    endif
 
-    call setqflist([], ' ', {
+    let l:flags = copy(a:flags)
+    let l:paths = []
+    for l:arg in a:000
+        if l:arg =~# '^-'
+            call add(l:flags, l:arg)
+        else
+            call extend(l:paths, expand(l:arg, 0, 1))
+        endif
+    endfor
+
+    let l:local = empty(l:paths)
+    if l:local
+        if empty(expand('%'))
+            echohl ErrorMsg | echo 'Buffer has no file name' | echohl None
+            return
+        endif
+        silent update
+        let l:paths = [expand('%')]
+    endif
+
+    let l:fullcmd = join([a:cmd, 'check'] + l:flags
+        \ + ['--output-format', 'concise']
+        \ + map(copy(l:paths), 'shellescape(v:val)'))
+
+    let l:spec = {
         \ 'title': l:fullcmd,
         \ 'lines': systemlist('NO_COLOR=1 ' . l:fullcmd),
-        \ 'efm': a:efm,
-        \ })
+        \ 'efm': a:efm . ',%-G%.%#',
+        \ }
 
-    if a:bang
-        checktime
+    checktime
+
+    if l:local
+        call setloclist(0, [], ' ', l:spec)
+        lwindow
+        silent! lfirst
+    else
+        call setqflist([], ' ', l:spec)
+        cwindow
+        silent! cfirst
     endif
 
-    if !empty(filter(getqflist(), 'v:val.valid'))
-        copen
-        silent! cfirst
-    else
-        cclose
-        redraw | echom a:cmd . ': No issues found'
+    if empty(l:spec.lines) || (l:local ? empty(getloclist(0)) : empty(getqflist()))
+        echo a:cmd . ': no issues'
     endif
 endfunction
-command! -bang -nargs=? -complete=file Jarl call s:check(<bang>0, 'jarl', '%f\ [%l:%c]\ %m', <f-args>)
-command! -bang -nargs=? -complete=file Ruff call s:check(<bang>0, 'ruff', '%f:%l:%c:\ %m',   <f-args>)
-command! -bang -nargs=? -complete=file Ty   call s:check(<bang>0, 'ty',   '%f:%l:%c:\ %m',   <f-args>)
+
+command! -nargs=* -complete=file Jarl call s:check('jarl', ['--allow-no-vcs'], '%f\ [%l:%c]\ %m', <f-args>)
+command! -nargs=* -complete=file Ruff call s:check('ruff', [], '%f:%l:%c:\ %m', <f-args>)
+command! -nargs=* -complete=file Ty   call s:check('ty', [], '%f:%l:%c:\ %m', <f-args>)
 
 
 "" filetypes -----------------------------------------------
