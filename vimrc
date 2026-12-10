@@ -30,14 +30,12 @@ set hlsearch
 set ignorecase
 set include=
 set incsearch
-set langnoremap
-set list
 set linebreak
+set list
 set listchars=trail:·,tab:»·,nbsp:ϟ
 set maxsearchcount=999
 set mouse=nvi
 set mousemodel=popup_setpos
-set noerrorbells
 set nojoinspaces
 set nolangremap
 set noshelltemp
@@ -46,26 +44,24 @@ set nostartofline
 set nrformats=bin,hex
 set path=.,,
 set previewheight=20
-set smartcase
 set sessionoptions+=unix,slash sessionoptions-=options
 set shortmess+=CF shortmess-=S
 set shiftwidth=4
 set sidescroll=1
 set signcolumn=yes
+set smartcase
 set smarttab
 set softtabstop=4
-set spellcapcheck=''
-set splitright
-set splitbelow
+set spellcapcheck=
 set spelllang=en_us
+set splitbelow
+set splitright
 set switchbuf=uselast
 set tabpagemax=50
 set tabstop=4
 set tags=./tags;,tags
 set textwidth=80
 set ttimeout ttimeoutlen=50
-set ttyfast
-set undofile
 set updatetime=250
 set viminfo+=!
 set viewoptions+=unix,slash viewoptions-=options
@@ -99,7 +95,7 @@ endif
 "" state ---------------------------------------------------
 let s:state = expand('~/.vim')
 for s:dir in ['swap', 'backup', 'undo', 'view', 'spell']
-  call mkdir(s:state . '/' . s:dir, 'p', 0700)
+    call mkdir(s:state . '/' . s:dir, 'p', 0700)
 endfor
 
 let &directory   = s:state . '/swap//'
@@ -115,30 +111,30 @@ set undofile
 
 
 "" mappings ------------------------------------------------
-map Y y$
+nnoremap Y y$
 nnoremap j gj
 nnoremap k gk
 
-map <C-h> <C-w>h
-map <C-j> <C-w>j
-map <C-k> <C-w>k
-map <C-l> <C-w>l
-
-tnoremap <C-h> <C-w>h
-tnoremap <C-j> <C-w>j
-tnoremap <C-k> <C-w>k
-tnoremap <C-l> <C-w>l
+" nnoremap <C-h> <C-w>h
+" nnoremap <C-j> <C-w>j
+" nnoremap <C-k> <C-w>k
+" nnoremap <C-l> <C-w>l
+"
+" tnoremap <C-h> <C-w>h
+" tnoremap <C-j> <C-w>j
+" tnoremap <C-k> <C-w>k
+" tnoremap <C-l> <C-w>l
 
 let mapleader = ' '
 let maplocalleader = '\'
 
 nnoremap <BS> <C-^>
 nnoremap <silent> gh :nohlsearch<CR>
-inoremap <silent> <C-]> <C-r>=repeat('-', 61-virtcol('.'))<CR>
-inoremap <silent> <C-\> <C-r>=repeat('-', 81-virtcol('.'))<CR>
+inoremap <silent> <C-g>- <C-r>=repeat('-', 61 - virtcol('.'))<CR>
+inoremap <silent> <C-g>= <C-r>=repeat('-', 81 - virtcol('.'))<CR>
 
 nnoremap <silent> <leader>1 :edit ~/.notes.md<CR>
-nnoremap <silent> <leader>0 :exe 'edit' $MYVIMRC<CR>
+nnoremap <silent> <leader>0 :edit $MYVIMRC<CR>
 
 "" fold text objects
 xnoremap <silent> az :<C-U> normal! [zV]z<CR>
@@ -175,32 +171,34 @@ map T <Plug>Sneak_T
 
 nnoremap <silent> <leader>gg :Gtabedit :<CR>
 nnoremap <silent> <leader>gs :Gclog! -g stash<CR>
-nnoremap <silent> <leader>gD :Gtdiff<CR>
-command! Gtdiff tabedit %|Gdiff
+command! Gtdiff tabedit %|Gdiffsplit
+nnoremap <silent> <leader>gd :Gtdiff<CR>
 
 nnoremap <silent> <leader>gl :GV --all<CR>
 
 let g:snippets_dir = '~/Documents/compute/vim/vim-snips/snips'
-command! SnippetEdit :exe 'edit' g:snippets_dir
-command! SnippetReload :call ReloadAllSnippets()
+command! SnippetEdit exe 'edit' g:snippets_dir
+command! SnippetReload call ReloadAllSnippets()
 
 set rtp+=/opt/homebrew/opt/fzf
 set rtp+=~/local/opt/fzf
 let g:fzf_layout = {'window': {'width': 0.7, 'height': 0.4}}
+let g:fzf_vim = {'command_prefix': 'Fzf'}
 
-nnoremap <leader><leader> <cmd>Files<CR>
-nnoremap <silent> gof <cmd>Files<CR>
-nnoremap <silent> gob <cmd>Buffers<CR>
-nnoremap <silent> goo <cmd>History<CR>
-nnoremap <silent> gol <cmd>BLines<CR>
-nnoremap <silent> goj <cmd>Jumps<CR>
-nnoremap <silent> gog <cmd>RG<CR>
-nnoremap <silent> goh <cmd>Helptags<CR>
-nnoremap <silent> goc <cmd>BCommits<CR>
-nnoremap <silent> goC <cmd>Commits<CR>
-nnoremap <silent> go/ <cmd>History/<CR>
-nnoremap <silent> go; <cmd>History:<CR>
-nnoremap <silent> gou <cmd>Changes<CR>
+nnoremap <leader><leader> <cmd>FzfFiles<CR>
+nnoremap gof <cmd>FzfFiles<CR>
+nnoremap gob <cmd>FzfBuffers<CR>
+nnoremap goo <cmd>FzfHistory<CR>
+nnoremap gol <cmd>FzfBLines<CR>
+nnoremap goj <cmd>FzfJumps<CR>
+nnoremap gog <cmd>FzfRG<CR>
+nnoremap goh <cmd>FzfHelptags<CR>
+nnoremap goc <cmd>FzfBCommits<CR>
+nnoremap goC <cmd>FzfCommits<CR>
+nnoremap go/ <cmd>FzfHistory/<CR>
+nnoremap go; <cmd>FzfHistory:<CR>
+nnoremap gou <cmd>FzfChanges<CR>
+nnoremap got <cmd>FzfTags<CR>
 
 xmap gl  <Plug>RebelSend
 nmap gl  <Plug>RebelSend
@@ -209,11 +207,11 @@ nnoremap <leader>ma :Rebel attach<Space>
 nnoremap <leader>ms :%Rebel send ++source ++noformat<CR>
 nnoremap <leader>mi :Rebel inspect<Space>
 xnoremap <leader>mi :Rebel inspect<Space>
-nnoremap <silent> <leader>ml :<C-U>Rebel send source("load.R")<CR>
+nnoremap <silent> <leader>ml :<C-U> Rebel send source("load.R")<CR>
 
 
 "" colors --------------------------------------------------
-" Needs to come after vim-plug
+"" Needs to come after vim-plug
 set termguicolors
 set bg=light
 silent! colorscheme solar
@@ -229,9 +227,9 @@ set statusline+=%r                             " Read only flag
 set statusline+=%h                             " Help flag
 set statusline+=%w                             " Preview window flag
 set statusline+=%=                             " Switch to right side
-set statusline +=\ %{&ff}\                     " File format
-let &stl .= ' %{&fenc !=# "" ? &fenc : &enc} ' " File encoding
-set statusline+=\ %3l:%-2c                     " Current line:column
+set statusline +=\ %{&fileformat}\             " File format
+let &stl .= ' %{&fileencoding ?? &encoding} '  " File encoding
+set statusline+=\ %3l:%-2v                     " Current line:column
 set statusline+=\ \ %L                         " Total lines
 set statusline+=\ \ %P\                        " Percentage of file showing
 
@@ -250,39 +248,37 @@ iabbrev seperated separated
 
 
 "" folding -------------------------------------------------
-function! MJM_fold_expr() abort
-    if &ft == 'vim'
-        let pattern = '^".*-\{4}$'
+let s:fold_headers = {
+    \ 'vim':    '^".*-\{4}$',
+    \ 'lua':    '^--.*-\{4}$',
+    \ 'r':      '^#.*-\{4}$',
+    \ 'julia':  '^#.*-\{4}$',
+    \ 'python': '^#.*-\{4}$',
+    \ }
+
+function! s:fold_expr() abort
+    let l:pattern = get(s:fold_headers, &filetype, '')
+    if empty(l:pattern)
+        return '='
     endif
-    if &ft == 'lua'
-        let pattern = '^--.*-\{4}$'
-    endif
-    if &ft == 'r' || &ft == 'julia' || &ft == 'python'
-        let pattern = '^#.*-\{4}$'
-    endif
-    let h1 = matchstr(getline(v:lnum), pattern)
-    if empty(h1)
-        return "="
-    elseif !empty(h1)
-        return ">1"
-    endif
+    return getline(v:lnum) =~# l:pattern ? '>1' : '='
 endfunction
 
 augroup mjm_fold
     autocmd!
     au FileType vim,lua,r,julia,python setlocal foldmethod=expr
-    au FileType vim,lua,r,julia,python setlocal foldexpr=MJM_fold_expr()
+    au FileType vim,lua,r,julia,python setlocal foldexpr=s:fold_expr()
 augroup END
 
 
 "" grep ----------------------------------------------------
-if executable("rg")
+if executable('rg')
     set grepprg=rg\ --vimgrep\ --no-heading
     set grepformat=%f:%l:%c:%m,%f:%l:%m
 endif
 
 "" Search for word under cursor
-command! Grepw  execute 'silent grep! ' . expand("<cword>") | copen
+command! Grepw  exe 'silent grep! ' . expand('<cword>') | copen
 nnoremap <silent> <leader>* :Grepw<CR>
 
 
@@ -346,6 +342,7 @@ command! -nargs=* -complete=file Ty   call s:check('ty', [], '%f:%l:%c:\ %m', <f
 
 
 "" filetypes -----------------------------------------------
+let g:vim_indent = {'line_continuation': 4}
 let g:markdown_fenced_languages = ['r', 'sh', 'vim', 'lua']
 let g:r_indent_align_args = 0
 
@@ -357,16 +354,14 @@ augroup mjm_ft
 
     au FileType qf setlocal nowrap
     au FileType qf setlocal cursorline
-    au FileType qf nmap <silent><buffer> ! :cclose <bar> vert copen <bar> wincmd =<CR>
+    au FileType qf nmap <silent> <buffer> ! :cclose <bar> vert copen <bar> wincmd =<CR>
 
-    au FileType qf nmap <silent><buffer> q :hide<CR>
-    au FileType fugitive nmap <silent><buffer> q :hide<CR>
-    au FileType help exe &readonly ? 'nmap <silent><buffer> q :hide<CR>' : ''
-    au CmdwinEnter * nmap <silent><buffer> q :quit<CR>
+    au FileType qf nmap <silent> <buffer> q :hide<CR>
+    au FileType fugitive nmap <silent> <buffer> q :hide<CR>
+    au FileType help exe &readonly ? 'nmap <silent> <buffer> q :hide<CR>' : ''
+    au CmdwinEnter * nmap <silent> <buffer> q :quit<CR>
 
-    au FileType rmd setlocal spell spelllang=en_us
-    au BufNewFile,BufRead *.rmd set ft=rmd.markdown
-    au FileType rmd.markdown setlocal spell spelllang=en_us
+    au FileType rmd setlocal spell
     au BufNewFile,BufRead *.qmd setfiletype quarto
     au BufNewFile,BufRead *.stan setfiletype cpp
 
@@ -493,7 +488,7 @@ function! s:lcd(bang, path) abort
     "" there, if it can't find a .git dir in the parent dirs then the dir of the
     "" current file is used
     if a:bang
-        let l:new_lcd = <SID>get_git_root()
+        let l:new_lcd = s:get_git_root()
         if l:new_lcd == ''
             let l:new_lcd = expand('%:p:h')
         endif
@@ -502,17 +497,39 @@ function! s:lcd(bang, path) abort
     else
         let l:new_lcd = expand('%:p:h')
     endif
-    exe 'lcd' l:new_lcd
+    exe 'lcd' fnameescape(l:new_lcd)
     echo 'Changed directory to: ' . l:new_lcd
 endfunction
-command! -bang -nargs=? -complete=file CD call <SID>lcd(<bang>0, <q-args>)
+command! -bang -nargs=? -complete=file CD call s:lcd(<bang>0, <q-args>)
 
 
 "" git root finder
 function! s:get_git_root() abort
-  let root = split(system('git rev-parse --show-toplevel'), '\n')[0]
-  return v:shell_error ? '' : root
+    let l:dir = expand('%:p:h')
+    if empty(l:dir) | let l:dir = getcwd() | endif
+    let l:out = systemlist('git -C ' . shellescape(l:dir) . ' rev-parse --show-toplevel')
+    return v:shell_error || empty(l:out) ? '' : l:out[0]
 endfunction
+
+
+"" :Tags
+function! s:tags() abort
+    let l:dir = s:get_git_root()
+    if empty(l:dir)
+        let l:dir = expand('%:p:h')
+    endif
+    if empty(l:dir)
+        let l:dir = getcwd()
+    endif
+    let l:out = system('ctags -R --tag-relative=yes -f '
+        \ . shellescape(l:dir . '/tags') . ' ' . shellescape(l:dir))
+    if v:shell_error
+        echohl ErrorMsg | echo l:out | echohl None
+    else
+        echo 'Tags written to ' . l:dir . '/tags'
+    endif
+endfunction
+command! -bar Tags call s:tags()
 
 
 "" :SyntaxEcho
@@ -520,38 +537,24 @@ function! s:syntax_echo() abort
     let l:s = synID(line('.'), col('.'), 1)
     echo synIDattr(l:s, 'name') . ' -> ' . synIDattr(synIDtrans(l:s), 'name')
 endfunction
-command! SyntaxEcho call <SID>syntax_echo()
+command! SyntaxEcho call s:syntax_echo()
 
 
-"" :ToggleQuickfix
-function! s:toggle_quickfix() abort
-    "" https://goo.gl/7B9Dos
-    let buffer_count_before = len(filter(
-    \   range(1, bufnr('$')), 'buflisted(v:val)'))
-    silent! cclose
-    let buffer_count_after = len(filter(
-    \   range(1, bufnr('$')), 'buflisted(v:val)'))
-    if buffer_count_after == buffer_count_before
-        execute 'silent! botright copen'
+"" :ToggleQuickfix / :ToggleLocation
+function! s:toggle_list(type) abort
+    let l:info = a:type ==# 'l'
+        \ ? getloclist(0, {'winid': 0})
+        \ : getqflist({'winid': 0})
+    if l:info.winid
+        execute a:type . 'close'
+    else
+        execute 'silent! botright' a:type . 'open'
     endif
 endfunction
-command! ToggleQuickfix call <SID>toggle_quickfix()
+command! ToggleQuickfix call s:toggle_list('c')
+command! ToggleLocation call s:toggle_list('l')
 nnoremap <silent> yoq :ToggleQuickfix<CR>
-
-
-"" :ToggleLocation
-function! s:toggle_location() abort
-    let buffer_count_before = len(filter(
-    \   range(1, bufnr('$')), 'buflisted(v:val)'))
-    silent! lclose
-    let buffer_count_after = len(filter(
-    \   range(1, bufnr('$')), 'buflisted(v:val)'))
-    if buffer_count_after == buffer_count_before
-        execute 'silent! botright lopen'
-    endif
-endfunction
-command! ToggleLocation call <SID>toggle_location()
-nnoremap <silent> yok :ToggleLocation<CR>
+nnoremap <silent> yol :ToggleLocation<CR>
 
 
 "" :CleanText
@@ -563,18 +566,18 @@ function! s:clean_text() range abort
     exe (a:firstline) . "," . a:lastline . 's/—/--/ge'
     exe (a:firstline) . "," . a:lastline . 's/→/->/ge'
 endfunction
-command! -range CleanText <line1>,<line2>call <SID>clean_text()
+command! -range CleanText <line1>,<line2>call s:clean_text()
 
 
 "" :StripWhitespace
 function! s:strip_whitespace() abort
-    let m = winsaveview()
-    let _s=@/
+    let l:m = winsaveview()
+    let l:s=@/
     exe '%s/\s\+$//e'
-    let @/=_s
-    call winrestview(m)
+    let @/=l:s
+    call winrestview(l:m)
 endfunction
-command! StripWhitespace call <SID>strip_whitespace()
+command! StripWhitespace call s:strip_whitespace()
 
 
 "" :Scratch
@@ -585,87 +588,86 @@ function! s:scratch(...) abort
     setlocal noswapfile
 
     if a:0 > 0
-        execute 'setlocal filetype=' . a:1
+        exe 'setlocal filetype=' . a:1
     endif
 endfunction
-command! -nargs=? Scratch call <SID>scratch(<f-args>)
+command! -nargs=? Scratch call s:scratch(<f-args>)
 
 
 "" :Pandoc
 function! s:pandoc_run(ext) abort
     if executable('pandoc')
-        let path1 = fnameescape(expand('%:p:r'))
-        let path2 = fnameescape(expand('%:p'))
-        let cmd = printf('!pandoc --citeproc -o %s.%s %s', path1, a:ext, path2)
-        execute cmd
+        let l:in  = shellescape(expand('%:p'), 1)
+        let l:out = shellescape(expand('%:p:r') . '.' . a:ext, 1)
+        exe printf('!pandoc --citeproc -o %s %s', l:out, l:in)
     else
         echohl WarningMsg
         echo 'Error: pandoc not found'
         echohl None
     endif
 endfunction
-command! -nargs=1 Pandoc call <SID>pandoc_run(<f-args>)
+command! -nargs=1 Pandoc call s:pandoc_run(<f-args>)
 
 
-"" Testing -------------------------------------------------
-augroup rebel_open
+"" testing -------------------------------------------------
+augroup mjm_rebel
     autocmd!
-    au FileType python nnoremap <buffer> <silent> <leader>mo
-                \ :call rebel#open('python', 'python3', {'vertical': 1}) <Bar>
-                \ wincmd p<CR>
+    au FileType python nnoremap <silent> <buffer> <leader>mo
+        \ :call rebel#open('python', 'python3', {'vertical': 1}) <bar>
+        \ wincmd p<CR>
 
-    au FileType r nnoremap <buffer> <silent> <leader>mo
-                \ :call rebel#open('arf', 'arf', {'vertical': 1}) <Bar>
-                \ wincmd p<CR>
+    au FileType r nnoremap <silent> <buffer> <leader>mo
+        \ :call rebel#open('arf', 'arf', {'vertical': 1}) <bar>
+        \ wincmd p<CR>
 augroup END
 nnoremap <silent> <leader>mq :exe 'bwipe!' g:rebel_target<CR>
 
 let g:rebel_repls = {
-            \ 'zsh': {
-            \     'use_format': 1,
-            \     'source': 'source %s',
-            \     'inspect': '%s %s ',
-            \     'formatters': [
-            \         function('rebel#dedent'),
-            \         function('rebel#bracketed_paste'),
-            \     ],
-            \ },
-            \ 'r': {
-            \     'use_source': 1,
-            \     'source': 'source("%s", echo=TRUE, spaced=FALSE)',
-            \     'inspect': '%s(%s)',
-            \ },
-            \ 'arf': {
-            \     'use_format': 1,
-            \     'source': 'source("%s")',
-            \     'inspect': '%s(%s)',
-            \     'formatters': [function('rebel#bracketed_paste')],
-            \ },
-            \ 'python': {
-            \     'use_format': 1,
-            \     'source': 'exec(open("%s").read())',
-            \     'inspect': '%s(%s)',
-            \     'formatters': [
-            \         function('rebel#dedent'),
-            \         function('rebel#bracketed_paste'),
-            \         function('rebel#append_blank_if_multiline'),
-            \     ],
-            \ },
-            \ 'python_basic': {
-            \     'use_format': 1,
-            \     'use_source': 1,
-            \     'source': 'exec(open("%s").read())',
-            \     'inspect': '%s(%s)',
-            \     'formatters': [function('rebel#dedent')],
-            \ },
-            \ 'ipython': {
-            \     'use_format': 1,
-            \     'source': 'exec(open("%s").read())',
-            \     'inspect': '%s(%s)',
-            \     'formatters': [
-            \         function('rebel#dedent'),
-            \         function('rebel#bracketed_paste'),
-            \         function('rebel#append_blank_if_indented'),
-            \     ],
-            \ },
-            \ }
+    \ 'zsh': {
+    \     'use_format': 1,
+    \     'source': 'source %s',
+    \     'inspect': '%s %s ',
+    \     'formatters': [
+    \         function('rebel#dedent'),
+    \         function('rebel#bracketed_paste'),
+    \     ],
+    \ },
+    \ 'r': {
+    \     'use_source': 1,
+    \     'source': 'source("%s", echo=TRUE, spaced=FALSE)',
+    \     'inspect': '%s(%s)',
+    \ },
+    \ 'arf': {
+    \     'use_format': 1,
+    \     'source': 'source("%s")',
+    \     'inspect': '%s(%s)',
+    \     'formatters': [function('rebel#bracketed_paste')],
+    \ },
+    \ 'python': {
+    \     'use_format': 1,
+    \     'source': 'exec(open("%s").read())',
+    \     'inspect': '%s(%s)',
+    \     'formatters': [
+    \         function('rebel#dedent'),
+    \         function('rebel#bracketed_paste'),
+    \         function('rebel#append_blank_if_multiline'),
+    \     ],
+    \ },
+    \ 'python_basic': {
+    \     'use_format': 1,
+    \     'use_source': 1,
+    \     'source': 'exec(open("%s").read())',
+    \     'inspect': '%s(%s)',
+    \     'formatters': [function('rebel#dedent')],
+    \ },
+    \ 'ipython': {
+    \     'use_format': 1,
+    \     'source': 'exec(open("%s").read())',
+    \     'inspect': '%s(%s)',
+    \     'formatters': [
+    \         function('rebel#dedent'),
+    \         function('rebel#bracketed_paste'),
+    \         function('rebel#append_blank_if_indented'),
+    \     ],
+    \ },
+    \ }
