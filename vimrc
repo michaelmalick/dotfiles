@@ -158,6 +158,7 @@ call plug#begin(s:state . '/plugged')
     Plug 'markonm/traces.vim'
     Plug 'aymericbeaumet/vim-symlink'
     Plug 'yegappan/lsp'
+    Plug 'vim-fuzzbox/fuzzbox.vim'
     Plug '~/Documents/compute/vim/vim-solar'
     Plug '~/Documents/compute/vim/vim-rebel'
 call plug#end()
@@ -180,25 +181,47 @@ let g:snippets_dir = '~/Documents/compute/vim/vim-snips/snips'
 command! SnippetEdit exe 'edit' g:snippets_dir
 command! SnippetReload call ReloadAllSnippets()
 
+let g:fuzzbox_mappings = 0
+let g:fuzzbox_dropdown = 1
+let g:fuzzbox_preview = 0
+let g:fuzzbox_prompt_sign = '≫'
+let g:fuzzbox_selection_sign = '→'
+nnoremap <leader><leader> <cmd>FuzzyFiles<CR>
+nnoremap gof <cmd>FuzzyFiles<CR>
+nnoremap gob <cmd>FuzzyBuffers<CR>
+nnoremap gog <cmd>FuzzyGrep<CR>
+nnoremap goq <cmd>FuzzyQuickfix<CR>
+nnoremap go; <cmd>FuzzyCmdHistory<CR>
+nnoremap go/ <cmd>FuzzySearchHistory<CR>
+nnoremap goc <cmd>FuzzyCommands<CR>
+nnoremap goH <cmd>FuzzyHighlights<CR>
+nnoremap gou <cmd>FuzzyChanges<CR>
+nnoremap got <cmd>FuzzyTags<CR>
+nnoremap goh <cmd>FuzzyHelp<CR>
+nnoremap gol <cmd>FuzzyInBuffer<CR>
+nnoremap goo <cmd>FuzzyMru<CR>
+nnoremap goj <cmd>FuzzyJumps<CR>
+nnoremap go. <cmd>FuzzyPrevious<CR>
+
 set rtp+=/opt/homebrew/opt/fzf
 set rtp+=~/local/opt/fzf
 let g:fzf_layout = {'window': {'width': 0.7, 'height': 0.4}}
 let g:fzf_vim = {'command_prefix': 'Fzf'}
 
-nnoremap <leader><leader> <cmd>FzfFiles<CR>
-nnoremap gof <cmd>FzfFiles<CR>
-nnoremap gob <cmd>FzfBuffers<CR>
-nnoremap goo <cmd>FzfHistory<CR>
-nnoremap gol <cmd>FzfBLines<CR>
-nnoremap goj <cmd>FzfJumps<CR>
-nnoremap gog <cmd>FzfRG<CR>
-nnoremap goh <cmd>FzfHelptags<CR>
-nnoremap goc <cmd>FzfBCommits<CR>
-nnoremap goC <cmd>FzfCommits<CR>
-nnoremap go/ <cmd>FzfHistory/<CR>
-nnoremap go; <cmd>FzfHistory:<CR>
-nnoremap gou <cmd>FzfChanges<CR>
-nnoremap got <cmd>FzfTags<CR>
+" nnoremap <leader><leader> <cmd>FzfFiles<CR>
+" nnoremap gof <cmd>FzfFiles<CR>
+" nnoremap gob <cmd>FzfBuffers<CR>
+" nnoremap goo <cmd>FzfHistory<CR>
+" nnoremap gol <cmd>FzfBLines<CR>
+" nnoremap goj <cmd>FzfJumps<CR>
+" nnoremap gog <cmd>FzfRG<CR>
+" nnoremap goh <cmd>FzfHelptags<CR>
+" nnoremap goc <cmd>FzfBCommits<CR>
+" nnoremap goC <cmd>FzfCommits<CR>
+" nnoremap go/ <cmd>FzfHistory/<CR>
+" nnoremap go; <cmd>FzfHistory:<CR>
+" nnoremap gou <cmd>FzfChanges<CR>
+" nnoremap got <cmd>FzfTags<CR>
 
 xmap gl  <Plug>RebelSend
 nmap gl  <Plug>RebelSend
